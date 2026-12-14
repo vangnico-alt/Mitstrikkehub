@@ -770,19 +770,27 @@ iframe {
     const frame = document.getElementById('project');
     let activeProject = '';
 
-    function decodePage(encodedPage) {
-      const clean = encodedPage.replace(/\s/g, '');
-      const binary = atob(clean);
-      let escaped = '';
-      for (let i = 0; i < binary.length; i++) {
-        escaped += '%' + binary.charCodeAt(i).toString(16).padStart(2, '0');
-      }
-      return decodeURIComponent(escaped);
-    }
+    const projectUrls = {
+      sophie: './projects/sophie.html',
+      weekendHue: './projects/weekend-hue.html',
+      bea: './projects/bea-top.html'
+    };
 
     function openProject(projectName) {
-      const encoded = pages[projectName];
+      activeProject = projectName;
+      frame.src = projectUrls[projectName];
+      frame.title = projectName === 'sophie'
+        ? 'Sophie Scarf pindetracker'
+        : projectName === 'bea' ? 'Bea Top strikketracker' : 'Weekend Hue strikketracker';
+
       document.querySelectorAll('.tab').forEach((button) => {
+        const isActive = button.dataset.project === projectName;
+        button.classList.toggle('active', isActive);
+        button.setAttribute('aria-pressed', String(isActive));
+      });
+    }
+
+    document.querySelectorAll('.tab').forEach((button) => {
         const selected = button.dataset.project === projectName;
         button.classList.toggle('active', selected);
         button.setAttribute('aria-pressed', String(selected));
