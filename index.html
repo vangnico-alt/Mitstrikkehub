@@ -771,7 +771,7 @@ iframe {
     let activeProject = '';
 
     function decodePage(encodedPage) {
-      const cleanBase64 = encodedPage.replace(/\\s/g, '');
+      const cleanBase64 = encodedPage.replace(/\s/g, '');
       const binary = atob(cleanBase64);
       const utf8 = Array.from(binary, (char) =>
         '%' + char.charCodeAt(0).toString(16).padStart(2, '0')
