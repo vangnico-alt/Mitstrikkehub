@@ -1,0 +1,63 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sophie Scarf</title><style>
+:root{--ink:#342c31;--muted:#82767e;--plum:#80566b;--plum-dark:#694356;--rose:#f3e9ee;--rose2:#fbf5f8;--line:#e9dfe4;--white:#fff;--green:#668574}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f4f5;color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:650px;margin:auto;padding:22px 16px 44px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:14px;box-shadow:0 5px 20px rgba(57,35,47,.035)}
+.hero{background:linear-gradient(135deg,#f3e8ed,#fbf7f9);padding:25px 22px}
+.kicker{font-size:11px;letter-spacing:.16em;font-weight:800;color:var(--plum);text-transform:uppercase}
+h1{font-family:Georgia,serif;font-size:31px;font-weight:500;letter-spacing:-.03em;margin:7px 0 5px}
+h2{font-size:18px;letter-spacing:-.02em;margin:0}
+p{margin:8px 0}
+.muted,.note{color:var(--muted);font-size:13px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.sizes,.actions{display:flex;gap:9px;margin-top:13px}
+.size,button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 14px;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.size{flex:1;background:#fff;border:1px solid var(--line);color:var(--ink)}
+.size.active{background:var(--rose)!important;border:1px solid #c9a9b8!important;color:var(--plum-dark)}
+.primary{background:var(--plum);color:white;flex:1}
+.primary:active{background:var(--plum-dark)}
+.secondary{background:#f2edf0;color:var(--ink)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#faf7f8;border:1px solid var(--line);padding:14px;border-radius:15px}
+.big{font-size:22px;font-weight:750;letter-spacing:-.03em;margin-top:3px}
+.bar{height:7px;background:#eee7eb;border-radius:20px;overflow:hidden;margin:15px 0 7px}
+.fill{height:100%;background:linear-gradient(90deg,#b58b9f,var(--plum));border-radius:20px;transition:width .2s}
+.instruction{padding:17px;background:var(--rose2);border:1px solid #eadce3;border-radius:15px;margin:14px 0;font-size:15px}
+.steps{display:grid;gap:8px;margin-top:13px}
+.step{display:flex;align-items:flex-start;gap:11px;padding:13px 14px;border:1px solid var(--line);border-radius:14px;font-size:14px;line-height:1.45;background:#fff;color:var(--ink);text-align:left;width:100%;font-weight:400}
+.step.current{border:1.5px solid #b68da1;background:#fbf5f8;box-shadow:0 2px 9px #80566b12}
+.step.selected .steptext{font-weight:650}
+.stepnum{width:28px;height:28px;flex:0 0 28px;border-radius:50%;display:grid;place-items:center;background:#f1eaee;color:var(--plum);font-size:12px;font-weight:800}
+.step.current .stepnum{background:var(--plum);color:#fff}
+.stepbody{flex:1;min-width:0}
+.stephead{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:4px}
+.sideTag{display:inline-flex;font-size:9px;letter-spacing:.09em;font-weight:850;border-radius:20px;padding:3px 7px;background:#f0eaed;color:#76616d}
+.step.current .sideTag{background:#eadbe3;color:var(--plum-dark)}
+.steptext{display:block;color:#51464d}
+.jump{width:100%;margin-top:12px;background:#f2edf0;color:var(--plum-dark);border:1px solid var(--line)}
+.pill{background:#f1e9ed;color:var(--plum-dark);border-radius:30px;padding:6px 10px;font-size:11px;font-weight:800}
+input{min-width:0;flex:1;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit}
+button:disabled{opacity:.4;cursor:default}
+.actions{align-items:stretch}
+@media(max-width:420px){.wrap{padding:13px 11px 32px}.card{padding:16px;border-radius:17px}.hero{padding:22px 18px}h1{font-size:28px}.step{padding:11px}}
+</style></head><body><main class="wrap">
+<section class="card hero"><div class="kicker">Din strikkehjælper</div><h1>Sophie Scarf 🧣</h1><p>Fra strikkeprøve og opslag til udtagninger, indtagninger og afslutning.</p></section>
+<section class="card"><div class="row"><b>Størrelse</b><span class="pill" id="saved">Gemmes automatisk</span></div><div class="sizes"><button id="small" class="size active">Lille · ca. 80 cm</button><button id="large" class="size">Stor · ca. 102 cm</button></div><p class="note">Rundpind 3,5 mm (60 cm). Strikkefasthed: 22 masker × 42 pinde i retstrik = 10 × 10 cm.</p></section>
+<section class="card"><div class="stats"><div class="stat"><div class="muted">Fase</div><div class="big" id="phase">Start</div></div><div class="stat"><div class="muted">Gentagelse / pind</div><div class="big" id="pos">—</div></div></div><div class="bar"><div id="fill" class="fill"></div></div><div class="muted" id="progress"></div></section>
+<section class="card"><div class="row"><h2 id="title">Strikkeprøve og opslag</h2><span class="pill" id="side">START</span></div><div class="instruction" id="instruction"></div><div class="steps" id="steps"></div><button id="skipIncrease" class="jump" style="display:none">Jeg har allerede strikket alle udtagninger – gå til indtagninger</button><div class="actions"><button id="back" class="secondary">← Forrige</button><button id="next" class="primary">Færdig ✓</button></div><p class="note" id="hint"></p></section>
+<section class="card"><b>Gem din status</b><p class="note">Status gemmes på denne enhed. Kopiér koden som ekstra backup.</p><div class="row"><input id="code"><button id="copy" class="secondary">Kopiér</button></div><div class="actions"><button id="restore" class="secondary">Indlæs kode</button><button id="reset" class="secondary">Nulstil</button></div></section>
+</main><script>
+const K='sophie-scarf-tracker-v2',inc=[22,27],dec=[21,26];
+const rows=['Strik ret indtil 3 masker tilbage. Løft de sidste 3 masker løst af som vrang med garnet foran arbejdet.','Strik ret indtil 3 masker tilbage. Løft de sidste 3 masker løst af som vrang med garnet foran arbejdet.','Som pind 1.','Som pind 2.','Som pind 1.','Som pind 2.','Som pind 1.','Strik 2 ret, lav 1 udtagning ved at strikke 1 ret i forreste og bagerste maskeled af samme maske. Strik ret indtil 3 masker tilbage, og løft de sidste 3 løst af som vrang med garnet foran arbejdet.'];
+const down=[...rows.slice(0,7),'Strik 3 ret, lav 1 indtagning: løft 1 maske løst af som ret, strik 1 ret, løft den løse maske over den netop strikkede maske. Strik ret indtil 3 masker tilbage, og løft de sidste 3 løst af som vrang med garnet foran arbejdet.'];
+const endRows=['Retside: Strik 2 ret, lav 1 indtagning, og løft de sidste 3 masker løst af som vrang med garnet foran arbejdet. Der er nu 6 masker.','Vrangside: Strik 3 ret, løft de sidste 3 masker løst af som vrang med garnet foran arbejdet.','Som pind 2.','Som pind 2.','Som pind 2.','Som pind 2.','Retside: Luk de første 3 masker af i ret og luk de sidste 3 masker af i vrang.'];
+const fresh=size=>({size,phase:'setup',rep:0,row:0});let progressBySize={0:fresh(0),1:fresh(1)},s=fresh(0);try{const saved=JSON.parse(localStorage.getItem(K)||'null');if(saved&&saved.bySize){progressBySize=saved.bySize;s=progressBySize[saved.activeSize]||fresh(saved.activeSize||0)}else if(saved){s={...fresh(saved.size||0),...saved};progressBySize[s.size]=s}else{const legacy=JSON.parse(localStorage.getItem('sophie-scarf-tracker')||'null');if(legacy){s.size=legacy.size==='large'?1:0;const done=Math.max(0,legacy.completed||0),limit=inc[s.size]*8;if(done>=limit){s.phase='decrease';s.rep=0;s.row=0}else if(done>0){s.phase='increase';s.rep=Math.floor(done/8);s.row=done%8}progressBySize[s.size]=s}}}catch(e){}
+const $=id=>document.getElementById(id),nInc=()=>inc[s.size],nDec=()=>dec[s.size],seq=()=>s.phase==='increase'?rows:s.phase==='decrease'?down:s.phase==='finish'?endRows:[];
+function save(){try{progressBySize[s.size]={...s};localStorage.setItem(K,JSON.stringify({activeSize:s.size,bySize:progressBySize}));$('saved').textContent='Gemmes pr. størrelse'}catch(e){$('saved').textContent='Kunne ikke gemme'}render()}function switchSize(size){progressBySize[s.size]={...s};s=progressBySize[size]?{...progressBySize[size]}:fresh(size);save()}
+function next(){if(s.phase==='setup'){s.phase='increase';s.rep=0;s.row=0}else if(s.phase==='increase'||s.phase==='decrease'){if(s.row<7)s.row++;else if(s.rep<(s.phase==='increase'?nInc():nDec())-1){s.rep++;s.row=0}else if(s.phase==='increase'){s.phase='decrease';s.rep=0;s.row=0}else{s.phase='finish';s.rep=0;s.row=0}}else if(s.phase==='finish'){if(s.row<6)s.row++;else s.phase='done'}save()}
+function prev(){if(s.phase==='done'){s.phase='finish';s.row=6}else if(s.phase==='finish'){if(s.row)s.row--;else{s.phase='decrease';s.rep=nDec()-1;s.row=7}}else if(s.phase==='decrease'){if(s.row)s.row--;else if(s.rep){s.rep--;s.row=7}else{s.phase='increase';s.rep=nInc()-1;s.row=7}}else if(s.phase==='increase'){if(s.row)s.row--;else if(s.rep){s.rep--;s.row=7}else s.phase='setup'}save()}
+function completed(){return s.phase==='setup'?0:s.phase==='increase'?1+s.rep*8+s.row:s.phase==='decrease'?1+nInc()*8+s.rep*8+s.row:s.phase==='finish'?1+(nInc()+nDec())*8+s.row:1+(nInc()+nDec())*8+7}
+function render(){let list=seq(),done=s.phase==='done',p=s.phase;$('small').classList.toggle('active',s.size===0);$('large').classList.toggle('active',s.size===1);$('phase').textContent=({setup:'Start',increase:'Udtagninger',decrease:'Indtagninger',finish:'Afslutning',done:'Færdig'})[p];$('pos').textContent=p==='setup'?'—':p==='finish'?'Pind '+(s.row+1)+' / 7':done?'✓':(s.rep+1)+' / '+(p==='increase'?nInc():nDec())+' · '+(s.row+1)+'/8';$('title').textContent=p==='setup'?'Strikkeprøve og opslag':p==='increase'?'Udtagninger · hver 8. pind':p==='decrease'?'Indtagninger · hver 8. pind':p==='finish'?'De sidste 7 pinde':'Sophie Scarf er færdigt';$('side').textContent=p==='setup'?'START':p==='finish'?(s.row%2?'VRANGSIDE':'RETSIDE'):done?'FÆRDIG':(s.row%2?'RETSIDE':'VRANGSIDE');let total=1+(nInc()+nDec())*8+7,pct=done?100:Math.round(completed()/total*100);$('fill').style.width=pct+'%';$('progress').textContent=pct+'% · '+(p==='increase'?nInc()+' udtagningsgentagelser':p==='decrease'?nDec()+' indtagningsgentagelser':p==='finish'?'7 afsluttende pinde':'Start med strikkeprøve og opslag');$('instruction').innerHTML=p==='setup'?'<b>Før du begynder</b><br>Lav en strikkeprøve i retstrik. Når du har 22 masker og 42 pinde på 10 × 10 cm, slår du 6 masker op på rundpind 3,5 mm (60 cm). Tørklædet strikkes frem og tilbage i ét stykke.':done?'<b>Godt arbejde!</b><br>Hæft alle ender diskret. Sophie Scarf er færdigt.':p==='finish'?'<b>Pind '+(s.row+1)+' af 7</b><br>'+endRows[s.row]:'<b>'+(p==='increase'?'Udtagning':'Indtagning')+' · gentagelse '+(s.rep+1)+' · pind '+(s.row+1)+'</b><br>'+list[s.row];$('steps').innerHTML=list.map((x,i)=>'<button type="button" class="step '+(i===s.row?'current':'')+'" data-row="'+i+'"><span class="stepnum">'+(i+1)+'</span><span class="stepbody"><span class="stephead"><span class="sideTag">'+(p==='finish'?(i%2===0?'RETSIDE':'VRANGSIDE'):(i%2===0?'VRANGSIDE':'RETSIDE'))+'</span><b>Pind '+(i+1)+'</b></span><span class="steptext">'+x+'</span></span></button>').join('');document.querySelectorAll('[data-row]').forEach(el=>el.onclick=()=>{s.row=Number(el.dataset.row);save()});$('skipIncrease').style.display=p==='increase'?'block':'none';$('next').disabled=done;$('next').textContent=p==='setup'?'Strikkeprøve lavet og 6 masker slået op →':done?'Færdig ✓':'Pind færdig ✓';$('back').disabled=p==='setup';$('hint').textContent=p==='increase'?'Efter udtagningerne har du '+(6+nInc())+' masker på pinden.':p==='decrease'?'Efter indtagningerne har du 7 masker.':p==='finish'?'Følg de sidste 7 pinde. Afslut med 3 masker lukket af i ret og 3 i vrang.':'Udtagning: strik samme maske i forreste og bagerste maskeled. Indtagning: løft 1 løs af som ret, strik 1 ret, løft den løse maske over.';try{$('code').value=btoa(unescape(encodeURIComponent(JSON.stringify(s))))}catch(e){}}
+$('skipIncrease').onclick=()=>{if(confirm('Markér alle udtagninger som færdige og gå direkte til indtagninger?')){s.phase='decrease';s.rep=0;s.row=0;save()}};$('small').onclick=()=>switchSize(0);$('large').onclick=()=>switchSize(1);$('next').onclick=next;$('back').onclick=prev;$('reset').onclick=()=>{if(confirm('Nulstil Sophie Scarf?')){s={size:s.size,phase:'setup',rep:0,row:0};save()}};$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').value)}catch(e){$('code').select();document.execCommand('copy')}};$('restore').onclick=()=>{try{let x=JSON.parse(decodeURIComponent(escape(atob($('code').value.trim()))));if(!['setup','increase','decrease','finish','done'].includes(x.phase)||![0,1].includes(x.size))throw 0;s=x;save()}catch(e){alert('Statuskoden kunne ikke læses')}};render();
+</script></body></html>
