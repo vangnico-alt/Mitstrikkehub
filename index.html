@@ -143,6 +143,7 @@ iframe {
 iframe {
   height:1200px;
 }
+}
   </style>
 </head>
 <body>
@@ -771,7 +772,11 @@ iframe {
 
     function decodePage(encodedPage) {
       const cleanBase64 = encodedPage.replace(/\s/g, '');
-      return decodeURIComponent(escape(atob(cleanBase64)));
+      const binary = atob(cleanBase64);
+      const encoded = Array.from(binary, (char) =>
+        '%' + char.charCodeAt(0).toString(16).padStart(2, '0')
+      ).join('');
+      return decodeURIComponent(encoded);
     }
 
     function openProject(projectName) {
