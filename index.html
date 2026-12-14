@@ -768,19 +768,38 @@ iframe {
     };
 
     const frame = document.getElementById('project');
-    let activeProject = 'sophie';
+    let activeProject = '';
 
     function decodePage(encodedPage) {
-      const cleanBase64 = encodedPage.replace(/\s/g, '');
-      return decodeURIComponent(escape(atob(cleanBase64)));
+      const cleanBase64 = encodedPage.replace(/\\s/g, '');
+      const binary = atob(cleanBase64);
+      const utf8 = Array.from(binary, (char) =>
+        '%' + char.charCodeAt(0).toString(16).padStart(2, '0')
+      ).join('');
+      return decodeURIComponent(utf8);
     }
 
     function openProject(projectName) {
+      const page = pages[projectName];
+      if (!page) {
+        frame.srcdoc = '<p style="padding:24px;font:16px sans-serif">Projektet kunne ikke findes.</p>';
+        return;
+      }
+
       activeProject = projectName;
-      frame.srcdoc = decodePage(pages[projectName]);
-      frame.title = projectName === 'sophie'
-        ? 'Sophie Scarf pindetracker'
-        : projectName === 'bea' ? 'Bea Top strikketracker' : 'Weekend Hue strikketracker';
+      try {
+        const pageHtml = decodePage(page);
+        const doc = frame.contentDocument || frame.contentWindow.document;
+        doc.open();
+        doc.write(pageHtml);
+        doc.close();
+        frame.title = projectName === 'sophie'
+          ? 'Sophie Scarf pindetracker'
+          : projectName === 'bea' ? 'Bea Top strikketracker' : 'Weekend Hue strikketracker';
+      } catch (error) {
+        frame.srcdoc = '<!doctype html><meta charset="utf-8"><p style="padding:24px;font:16px sans-serif;color:#694356">Guiden kunne ikke indlæses. Genindlæs siden.</p>';
+        console.error('Kunne ikke indlæse strikkeprojekt:', error);
+      }
 
       document.querySelectorAll('.tab').forEach((button) => {
         const isActive = button.dataset.project === projectName;
@@ -790,11 +809,7 @@ iframe {
     }
 
     document.querySelectorAll('.tab').forEach((button) => {
-      button.addEventListener('click', () => {
-        if (button.dataset.project !== activeProject) {
-          openProject(button.dataset.project);
-        }
-      });
+      button.addEventListener('click', () => openProject(button.dataset.project));
     });
 
     openProject('sophie');
