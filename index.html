@@ -772,11 +772,7 @@ iframe {
 
     function decodePage(encodedPage) {
       const cleanBase64 = encodedPage.replace(/\s/g, '');
-      const binary = atob(cleanBase64);
-      const encoded = Array.from(binary, (char) =>
-        '%' + char.charCodeAt(0).toString(16).padStart(2, '0')
-      ).join('');
-      return decodeURIComponent(encoded);
+      return decodeURIComponent(escape(atob(cleanBase64)));
     }
 
     function openProject(projectName) {
