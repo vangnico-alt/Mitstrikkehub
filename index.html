@@ -771,41 +771,32 @@ iframe {
     let activeProject = '';
 
     function decodePage(encodedPage) {
-      const cleanBase64 = encodedPage.replace(/\s/g, '');
-      const binary = atob(cleanBase64);
-      const utf8 = Array.from(binary, (char) =>
-        '%' + char.charCodeAt(0).toString(16).padStart(2, '0')
-      ).join('');
-      return decodeURIComponent(utf8);
+      const clean = encodedPage.replace(/\s/g, '');
+      const binary = atob(clean);
+      let escaped = '';
+      for (let i = 0; i < binary.length; i++) {
+        escaped += '%' + binary.charCodeAt(i).toString(16).padStart(2, '0');
+      }
+      return decodeURIComponent(escaped);
     }
 
     function openProject(projectName) {
-      const page = pages[projectName];
-      if (!page) {
-        frame.srcdoc = '<p style="padding:24px;font:16px sans-serif">Projektet kunne ikke findes.</p>';
-        return;
-      }
-
-      activeProject = projectName;
-      try {
-        const pageHtml = decodePage(page);
-        const doc = frame.contentDocument || frame.contentWindow.document;
-        doc.open();
-        doc.write(pageHtml);
-        doc.close();
-        frame.title = projectName === 'sophie'
-          ? 'Sophie Scarf pindetracker'
-          : projectName === 'bea' ? 'Bea Top strikketracker' : 'Weekend Hue strikketracker';
-      } catch (error) {
-        frame.srcdoc = '<!doctype html><meta charset="utf-8"><p style="padding:24px;font:16px sans-serif;color:#694356">Guiden kunne ikke indlæses. Genindlæs siden.</p>';
-        console.error('Kunne ikke indlæse strikkeprojekt:', error);
-      }
-
+      const encoded = pages[projectName];
       document.querySelectorAll('.tab').forEach((button) => {
-        const isActive = button.dataset.project === projectName;
-        button.classList.toggle('active', isActive);
-        button.setAttribute('aria-pressed', String(isActive));
+        const selected = button.dataset.project === projectName;
+        button.classList.toggle('active', selected);
+        button.setAttribute('aria-pressed', String(selected));
       });
+      activeProject = projectName;
+      frame.title = projectName + ' strikkeguide';
+      try {
+        const decoded = decodePage(encoded);
+        if (!decoded || !decoded.includes('<body')) throw new Error('Den indlejrede side er tom eller ugyldig.');
+        frame.srcdoc = decoded;
+      } catch (error) {
+        frame.srcdoc = '<!doctype html><html lang="da"><meta charset="utf-8"><body style="font:16px sans-serif;padding:24px;color:#694356"><h2>Guiden kunne ikke indlæses</h2><p>' + String(error.message || error) + '</p><p>Prøv at genindlæse hjemmesiden.</p></body></html>';
+        console.error(error);
+      }
     }
 
     document.querySelectorAll('.tab').forEach((button) => {
